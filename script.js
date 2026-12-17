@@ -216,33 +216,32 @@
     setTimeout(function () { requestAnimationFrame(step); }, 120);
   })();
 
-  /* ---------- Magnetic buttons on the hero actions ---------- */
+  /* ---------- Magnetic buttons: only while the pointer is on the button ----------
+     The button leans toward the cursor and the label follows at half the distance.
+     It never moves while the cursor is outside it. */
   (function () {
     if (!finePointer || reduceMotion) return;
-    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-magnetic] .btn'));
-    var state = btns.map(function () { return { on: false, x: 0, y: 0 }; });
-    var ex = 0, ey = 0, raf = 0;
-    function update() {
-      raf = 0;
-      btns.forEach(function (b, i) {
-        var st = state[i], r = b.getBoundingClientRect();
-        var cx = r.left - st.x + r.width / 2, cy = r.top - st.y + r.height / 2;
-        var inX = ex > cx - r.width / 2 - 20 && ex < cx + r.width / 2 + 20;
-        var inY = ey > cy - r.height / 2 - 20 && ey < cy + r.height / 2 + 20;
-        if (inX && inY) {
-          var dx = (ex - cx) * 0.3, dy = (ey - cy) * 0.3, len = Math.sqrt(dx * dx + dy * dy);
-          if (len > 10) { dx = dx / len * 10; dy = dy / len * 10; }
-          st.x = dx; st.y = dy;
-          if (!st.on) { st.on = true; b.classList.remove('is-mag-out'); b.classList.add('is-mag'); }
-        } else if (st.on) {
-          st.on = false; st.x = st.y = 0;
-          b.classList.remove('is-mag'); b.classList.add('is-mag-out');
-        } else return;
-        b.style.setProperty('--mx', st.x.toFixed(2) + 'px');
-        b.style.setProperty('--my', st.y.toFixed(2) + 'px');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-magnetic] .btn, .ct-resume'), function (b) {
+      var x = 0, y = 0, raf = 0, ex = 0, ey = 0;
+      function set() {
+        raf = 0;
+        var r = b.getBoundingClientRect();
+        var cx = r.left - x + r.width / 2, cy = r.top - y + r.height / 2;
+        x = (ex - cx) * 0.4; y = (ey - cy) * 0.4;
+        var len = Math.sqrt(x * x + y * y);
+        if (len > 14) { x = x / len * 14; y = y / len * 14; }
+        b.style.setProperty('--mx', x.toFixed(2) + 'px');
+        b.style.setProperty('--my', y.toFixed(2) + 'px');
+      }
+      b.addEventListener('pointerenter', function () { b.classList.remove('is-mag-out'); b.classList.add('is-mag'); });
+      b.addEventListener('pointermove', function (e) { ex = e.clientX; ey = e.clientY; if (!raf) raf = requestAnimationFrame(set); });
+      b.addEventListener('pointerleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        x = y = 0;
+        b.classList.remove('is-mag'); b.classList.add('is-mag-out');
+        b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px');
       });
-    }
-    window.addEventListener('pointermove', function (e) { ex = e.clientX; ey = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    });
   })();
 
   /* ---------- Mouse spotlight: one light per card group ---------- */
@@ -325,7 +324,8 @@
     function flash(text, state) {
       clearTimeout(timer);
       label.textContent = text; btn.setAttribute('data-state', state);
-      timer = setTimeout(function () { label.textContent = 'Copy'; btn.removeAttribute('data-state'); }, 1600);
+      btn.setAttribute('data-tip', text);
+      timer = setTimeout(function () { label.textContent = 'Copy email'; btn.removeAttribute('data-state'); }, 1600);
     }
     function fallback() {
       var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text'));
