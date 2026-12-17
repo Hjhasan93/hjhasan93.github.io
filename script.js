@@ -356,12 +356,12 @@
   /* ---------- Skill tree ---------- */
   var SUMMARY = 'Named in my professional summary: ';
   var EVID = {
-    'Team Leadership': ['Team Leader on the Member Voting Management System senior design project.', 'Lead employees across daily operations at Total Towing Services.'],
-    'Project Coordination': ["Assigned and managed the team's tasks on the Member Voting Management System.", 'Coordinate dispatch and daily operations at Total Towing Services.'],
-    'Staff Training': ['Conduct safety meetings and training at Total Towing Services.', 'Hired and trained new drivers at Dependable Transportation LLC.'],
-    'Customer Service': ['Resolved service concerns for customers at Dependable Transportation LLC.', 'Maintained high customer satisfaction at Dearborn Fresh Supermarket.'],
-    'Deadline Management': ['Ensured schedules and objectives were met at Dearborn Fresh Supermarket.'],
-    'Written and Verbal Communication': ['Produced correspondence, letters, memos, and reports at Standard Care Physical Therapy.', 'Prepared daily shift reports at Dependable Transportation LLC.'],
+    'Team Leadership': ['Team Leader on the Member Voting Management System senior design project.', 'Led employees across daily operations at Total Towing Services.'],
+    'Project Coordination': ["Assigned and managed the team's tasks on the Member Voting Management System.", 'Coordinated dispatch and daily operations at Total Towing Services.'],
+    'Staff Training': ['Conducted safety meetings and training at Total Towing Services.', 'Hired and trained new drivers at Dependable Transportation LLC.'],
+    'Customer Service': ['Responded to customer inquiries at Dependable Transportation LLC.', 'Answered customer and insurance calls at Standard Care Physical Therapy.'],
+    'Deadline Management': ['Assigned and managed the team\'s tasks on the Member Voting Management System.'],
+    'Written and Verbal Communication': ['Prepared correspondence and reports at Standard Care Physical Therapy.', 'Prepared daily shift reports at Dependable Transportation LLC.'],
     'Git': [SUMMARY + 'collaborating through Git and GitHub.'],
     'GitHub': [SUMMARY + 'collaborating through Git and GitHub.'],
     'REST APIs': [SUMMARY + 'working with REST APIs.'],
